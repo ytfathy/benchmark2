@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جدول مذاكرة جريد 6</title>
+<meta name="claude:search" content="Interactive Arabic study calendar for Grade 6 exams, 25 December to 14 January. Tap a day to see its exam and the lessons to study or revise, grouped by subject. Yellow page, white day cells, red exam days. Also: study planner, exam timetable, revision schedule.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#241c3d);--ink:light-dark(#231942,#f6f1ff);--cell:light-dark(#fff,#382d5c);--exam:light-dark(#c9253a,#d8344a);--sel:light-dark(#231942,#ffd23f);--selink:light-dark(#fff,#231942)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:24px 16px 40px;display:grid;gap:20px}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tahoma,sans-serif;line-height:1.2;margin:0}
+h1{font-size:clamp(32px,6vw,46px)}h2{font-size:30px}h3{font-size:20px}
+p{margin:0}
+#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#grid>span{text-align:center;font-size:13px;font-weight:600}
+#left{grid-column:span 5;align-self:center;font:700 clamp(17px,3vw,24px)/1.3 "Baloo Bhaijaan 2",Tahoma,sans-serif}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:10px;background:var(--cell)}
+#grid button{min-height:52px;padding:4px;display:grid;place-content:center;text-align:center;line-height:1.3}
+#grid b{font:800 22px/1.2 "Baloo Bhaijaan 2",Tahoma,sans-serif}
+#grid small{display:none;font-size:13px}
+#grid .exam{background:var(--exam);color:#fff}
+#grid .today b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+#grid [aria-pressed=true]{outline:4px solid var(--sel);outline-offset:1px}
+button:focus-visible{outline:4px solid var(--sel);outline-offset:3px}
+.key{font-size:14px;margin-top:12px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--exam);vertical-align:-2px}
+#day{background:var(--cell);border-radius:18px;padding:20px;display:grid;gap:16px;align-content:start}
+#day .big{background:var(--exam);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
+#day .note{font-weight:600}
+#day ul{margin:4px 0 0;padding-inline-start:22px}#day li{padding:3px 0}
+nav{display:flex;gap:10px}
+nav button{flex:1;min-height:46px;background:var(--sel);color:var(--selink);font-weight:600}
+nav button:disabled{opacity:.35;cursor:default}
+@media(min-width:620px){#grid button{min-height:88px}#grid small{display:block}}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}header{grid-column:1/-1}#grid button{min-height:104px}}
+</style></head><body><main>
+<header><h1>جدول مذاكرة جريد 6</h1><p>دوس على أي يوم يطلعلك المطلوب فيه.</p></header>
+<section aria-label="الكالندر"><div id="grid"></div><p class="key"><i></i> يوم امتحان أو كويز. الرقم اللي تحته خط هو النهاردة.</p></section>
+<section id="day" aria-live="polite"></section>
+</main>
+<script>{
+const S={ar:'عربي',ass:'دراسات',rel:'دين',wr:'Writing',ess:'English SS',sci:'Science',de:'German',en:'English',ma:'Math'};
+// [date, exam, review-only subject(s), topics, note, quizzes]
+const names=a=>a.map(k=>S[k]).join(' و');
+const D=[
+['2026-12-25',,,{ar:['قراءة: كنز لا يقدر بثمن','نحو: الاسم النكرة وأنواع المعارف'],ass:['وطننا العربي: الموقع والأهمية','تضاريس وطننا العربي'],rel:['الإيمان باليوم الآخر (ص 7-10) + الحديث','الإيمان بالبعث والنشور (ص 40-43) + الحديث','حفظ سورة المعارج: الآيات 1-10'],de:['Modalverben: können, wollen, müssen, möchten'],ma:['Module 4, Lesson 1: Add and Subtract Multi-Digit Decimals','Module 4, Lesson 2: Multiply Multi-Digit Decimals']}],
+['2026-12-26',,,{sci:['Unit 4, Lesson 1: Chemical Reaction'],de:['brauchen + Akkusativ'],ar:['قراءة: اصنع قرارك','نصوص: إلى الشباب','نحو: الأسماء الخمسة','قراءة: قوة الكلمات','نحو: أنواع الخبر','نصوص: سعادة الأوطان','إملاء: الهمزة المتوسطة على ألف ونبرة وواو','استماع: من الخيال إلى الواقع'],ass:['وطننا العربي: المناخ والنبات الطبيعي','التحديات البيئية في وطننا العربي'],rel:['الإيمان بالحساب والجزاء (ص 70-73) + الحديث','الحج (ص 20-22) + الحديث','حفظ سورة المعارج: الآيات 11-20']}],
+['2026-12-27',,,{sci:['Unit 4, Lesson 2: Chemical Equation (لحد ص 31)'],de:['Vocabulary: كلمات الأنشطة، كل كلمة بالـ article بتاعها','Reading: PB3 und das Gemüse (ص 8-10)'],rel:['أركان الحج (ص 53-56) + الحديث','حفظ سورة الحاقة: الآيات 1-10'],ar:['استماع: سمر تطور نفسها']}],
+['2026-12-28',,,{ar:['قراءة: سر القوة والنجاح','نصوص: بناة المجد'],ass:['شبه الجزيرة العربية قبل وبعد ظهور الإسلام'],rel:['آداب الحج (ص 80-82)','غزوة حنين (ص 23-27)','الصحابي الجليل أبو هريرة (ص 28-32)','حفظ سورة الحاقة: الآيات 11-20']}],
+['2026-12-29',,['de','sci']],
+['2026-12-30',,,{ar:['نحو: كان وأخواتها','قراءة: من وراء الكاميرا'],ass:['الهجرة وعالمية الدعوة','إنجازات الخلفاء الراشدين'],rel:['حصار الطائف (ص 57-60) + الدعاء','الإمام أبو حنيفة النعمان (ص 61-63)','حفظ سورة القلم: الآيات 1-10']},,['de','sci']],
+['2026-12-31',,,{ar:['نحو: إن وأخواتها','قراءة: رحلة إلى المستقبل','استماع: من هم الناجحون؟'],ass:['الدولة الإسلامية: الأمويون والعباسيون'],rel:['غزوة تبوك (ص 83-85)','الرفق بالحيوان (ص 33-37)','حفظ سورة القلم: الآيات 11-20']}],
+['2027-01-01',,,{ar:['تعبير: كتابة نص معلوماتي','تعبير: كتابة تقرير'],ass:['النشاط الزراعي في وطننا العربي (من الـ Presentation)','المعادن ومصادر الطاقة (من الـ Presentation)','النشاط السياحي (من الـ Presentation)'],rel:['الاجتهاد في العلم (ص 64-67) + الحديث','أحكام الميم الساكنة (ص 50-52)','التقوى (ص 89-92) + الحديث','تسميع المعارج والحاقة والقلم'],wr:['Opinion Essay'],ma:['Module 4, Lesson 3: Divide Multi-Digit Whole Numbers','Module 4, Lesson 4: Divide Multi-Digit Decimals','Module 4, Lesson 5: Apply Operations with Multi-Digit Decimals','Module 5, Lesson 1: Understand the Concept and Language of Ratios']}],
+['2027-01-02',,'ar',{ar:['نحو: مراجعة ما سبق دراسته']},'جهز قلم جاف أزرق لبكرة.'],
+['2027-01-03','ar','ass'],
+['2027-01-04','ass','rel'],
+['2027-01-05','rel','wr',,'اشحن الـ iPad لبكرة.'],
+['2027-01-06','wr',,{sci:['Unit 4, Lesson 2: Chemical Equation (من بعد ص 31 للآخر)'],ess:['L7: Large Forces at Work (Justinian Plague)','L8: Charlemagne'],ma:['Module 5, Lesson 2: Represent Ratios and Rates with Tables and Graphs','Module 5, Lesson 3: Compare Ratios and Rates','Module 5, Lesson 4: Find and Apply Unit Rates']}],
+['2027-01-07',,,{ess:['L9: New Waves of Invaders','L10: The Vikings','L11: Explorers & Traders - Viking Vessel'],sci:['Unit 4, Lesson 3'],ma:['Module 5, Lesson 5: Solve Ratio and Rate Problems Using Proportional Reasoning','Module 6, Lesson 1: Use Ratio Reasoning with Circle Graphs','Module 6, Lesson 2: Use Rate Reasoning to Convert Within Measurement Systems'],en:['Grammar: Common and Proper Nouns (2.1.1 - 2.1.3)','Grammar: Singular and Plural Nouns (2.2.1 - 2.2.3)','Grammar: Subject and Object Pronouns, and Appositives (2.3.1 - 2.3.3)','Grammar: Possessive Pronouns and Adjectives (2.4.1 - 2.4.3)','Reading Skills: Text Structure','Reading Skills: Text and Graphic Features']},'إجازة من الامتحانات.'],
+['2027-01-08',,,{ma:['Module 6, Lesson 3: Use Rate Reasoning to Convert Between Measurement Systems','Module 7, Lesson 1: Understand, Express, and Compare Percent Ratios','Module 7, Lesson 2: Use Strategies to Find a Percent of a Quantity','Module 7, Lesson 3: Solve a Variety of Percent Problems'],en:['Grammar: Demonstrative and Indefinite Pronouns (2.5.1 - 2.5.3)','Grammar: Verbs and Verb Phrases (3.1.1 - 3.1.3)','Reading Skills: Elements of Drama','Reading Skills: Central Idea','Reading Skills: Figurative Language','Vocabulary Module 3: The Boy Who Invented TV + 3D Printing','Vocabulary Module 4: The Wanderer + Jason and the Golden Fleece','Spelling: Easily Confused Words','Spelling: Final /iz/, /iv/, /ij/','Reading Comprehension: قطعة Unseen']}],
+['2027-01-09',,'ess'],
+['2027-01-10','ess','sci'],
+['2027-01-11','sci','de',,'توبكس الـ German مأخوذة من رسايل الـ Quiz. اتأكد من المدرسة إنها هي الداخلة في الامتحان.'],
+['2027-01-12','de','en',,'اشحن الـ iPad لبكرة.'],
+['2027-01-13','en','ma',,'اشحن الـ iPad لبكرة.'],
+['2027-01-14','ma',,,'آخر امتحان. خلصنا!']
+].map(([d,exam,rev,t={},note,quiz])=>({date:new Date(d+'T00:00'),exam,rev:[].concat(rev||[]),t,note,quiz,test:exam?'امتحان '+S[exam]:quiz?'كويز '+names(quiz):''}));
+const $=i=>document.getElementById(i),fmt=(d,o)=>d.toLocaleDateString('ar-EG-u-nu-latn',o);
+const now=new Date();now.setHours(0,0,0,0);
+const gap=d=>Math.round((d-now)/864e5);
+let cur=D.findIndex(x=>gap(x.date)===0);if(cur<0)cur=now>D[0].date?D.length-1:0;
+const next=D.find(x=>x.test&&gap(x.date)>=0),n=next&&gap(next.date);
+const left=!next?'الامتحانات خلصت':n===0?`النهاردة ${next.test}`:n===1?`بكرة ${next.test}`:n===2?`باقي يومين على ${next.test}`:`باقي ${n} ${n<11?'أيام':'يوم'} على ${next.test}`;
+$('grid').innerHTML=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(x=>`<span>${x}</span>`).join('')+`<p id="left">${left}</p>`+
+D.map((x,i)=>{const l=x.test||(x.rev.length?'مراجعة '+names(x.rev):'مذاكرة');
+return `<button data-i="${i}" class="${x.test?'exam':''} ${gap(x.date)?'':'today'}" aria-label="${fmt(x.date,{weekday:'long',day:'numeric',month:'long'})}، ${l}"><b>${x.date.getDate()}</b><small>${l}</small></button>`}).join('');
+const list=(k,a)=>`<div><h3>${S[k]}</h3><ul>${a.map(s=>`<li><bdi>${s}</bdi></li>`).join('')}</ul></div>`;
+function show(i){cur=i;const x=D[i];
+// a review day lists every topic of its subject(s) from the days up to it
+const topics=x.rev.length?Object.fromEntries(x.rev.map(k=>[k,D.slice(0,i+1).flatMap(d=>d.t[k]||[]).filter(s=>!s.startsWith('تسميع'))])):x.t;
+$('day').innerHTML=`<h2>${fmt(x.date,{weekday:'long',day:'numeric',month:'long'})}</h2>`+
+(x.test?`<p class="big">النهاردة: ${x.test}</p>`:'')+
+(x.rev.length?`<p>${x.exam?'بعد الامتحان: ':''}مراجعة <b>${names(x.rev)}</b> بس، عشان ${D[i+1].quiz?'كويز':'امتحان'} بكرة.</p>`:Object.keys(topics).length?`<p>${x.quiz?'بعد الكويزين ذاكر:':x.exam?'بعد الامتحان ذاكر:':'هتذاكر النهاردة:'}</p>`:'')+
+(x.note?`<p class="note">${x.note}</p>`:'')+
+Object.entries(topics).map(([k,a])=>list(k,a)).join('')+
+`<nav><button id="prev" ${i?'':'disabled'}>اليوم اللي قبله</button><button id="next" ${i<D.length-1?'':'disabled'}>اليوم اللي بعده</button></nav>`;
+document.querySelectorAll('#grid button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+$('day').onclick=e=>{const id=e.target.id;if(id==='prev'||id==='next'){show(cur+(id==='next'?1:-1));($(id).disabled?$(id==='next'?'prev':'next'):$(id)).focus()}};
+show(cur);
+}</script></body></html>

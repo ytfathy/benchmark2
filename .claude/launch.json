@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "exam", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "4620", "--directory", "Before Day of Exam"], "port": 4620 }
+  ]
+}

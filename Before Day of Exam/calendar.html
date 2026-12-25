@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Daily Study | Get GPA4</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--p:#F3EDE3;--c:#4a3a2e;--bg:#f6f2eb;--ink:#241d17;--cell:#fff;--exam:#b3261e;--sel:#4a3a2e;--selink:#fff}
+@font-face{font-family:"Lilita One";src:url(fonts/lilita-one.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:24px 16px 40px;display:grid;gap:20px}
+h1,h2,h3{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.2;margin:0}
+h1{font-size:clamp(32px,6vw,46px)}h2{font-size:30px}h3{font-size:20px}
+p{margin:0}
+#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#grid>span{text-align:center;font-size:13px;font-weight:600}
+#left{grid-column:span 5;align-self:center;font:700 clamp(17px,3vw,24px)/1.3 "Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:10px;background:var(--cell)}
+#grid button{min-height:52px;padding:4px;display:grid;place-content:center;text-align:center;line-height:1.3}
+#grid b{font:800 22px/1.2 "Segoe UI",system-ui,sans-serif}
+#grid small{display:none;font-size:13px}
+#grid .exam{background:var(--exam);color:#fff}
+#grid .today b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+#grid [aria-pressed=true]{outline:4px solid var(--sel);outline-offset:1px}
+button:focus-visible{outline:4px solid var(--sel);outline-offset:3px}
+.key{font-size:14px;margin-top:12px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--exam);vertical-align:-2px}
+#day{background:var(--cell);border-radius:18px;padding:20px;display:grid;gap:16px;align-content:start}
+#day .big{background:var(--exam);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
+#day .note{font-weight:600}
+#body{display:grid;gap:16px}#count{font-weight:600}
+#day ul{margin:4px 0 0;padding:0;list-style:none}
+#day label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;min-height:44px;cursor:pointer}
+#day input{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:#12723f}
+#day input:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#day input:checked+span bdi{text-decoration:line-through;opacity:.65}
+#day time{display:block;font-weight:600;font-size:15px;color:#12723f}
+#day label small{display:block;font-size:14px;color:var(--exam)}
+#grid i{display:block;width:34px;max-width:100%;height:5px;border-radius:3px;margin:3px auto 0;background:linear-gradient(to left,#12723f var(--w),#ddd5c8 var(--w))}#grid .exam i{background:linear-gradient(to left,#fff var(--w),#ffffff55 var(--w))}
+nav{display:flex;gap:10px}
+nav button{flex:1;min-height:46px;background:var(--sel);color:var(--selink);font-weight:600}
+nav button:disabled{opacity:.35;cursor:default}
+@media(min-width:620px){#grid button{min-height:88px}#grid small{display:block}}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.intro{grid-column:1/-1}#grid button{min-height:104px}}
+/* same header as index.html */
+header{background:var(--p);border-bottom:5px solid var(--c)}
+header>div{max-width:1240px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
+header img{width:64px;height:64px;object-fit:contain}
+header b{font:400 24px/1.15 "Lilita One","Segoe UI",sans-serif;letter-spacing:.4px;display:block}
+header a{flex:none;margin-left:auto;color:inherit;font-weight:700;border:2px solid currentColor;border-radius:10px;padding:8px 14px;text-decoration:none;white-space:nowrap}
+header a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:640px){header>div{gap:8px;padding:10px}header img{width:44px;height:44px}header b{font-size:19px}header small{display:block;font-size:13px;line-height:1.3}header a{font-size:14px;padding:7px 9px}}
+#grid button{border:1px solid #ddd5c8}#day{border:1px solid #ddd5c8}h1{color:var(--c)}
+</style></head><body>
+<header dir="ltr" lang="en"><div><img src="logo.png" alt="International Education Egypt"><div><b>Get GPA4</b><small>Grade 6 · International Education Egypt</small></div><a href="index.html">All subjects</a></div></header>
+<main>
+<div class="intro"><h1>جدول مذاكرة جريد 6</h1><p>دوس على أي يوم يطلعلك المطلوب فيه، وعلّم على كل حاجة تخلصها. اللي ميخلصش في يومه بيتوزع لوحده على الأيام الجاية.</p></div>
+<section aria-label="الكالندر"><div id="grid"></div><p class="key"><i></i> يوم امتحان أو كويز. الرقم اللي تحته خط هو النهاردة.</p></section>
+<section id="day"><h2 id="title"></h2><p id="count" role="status"></p><div id="body"></div></section>
+</main>
+<script>{
+const S={ar:'عربي',ass:'دراسات',rel:'دين',wr:'Writing',ess:'English SS',sci:'Science',de:'German',en:'English',ma:'Math'};
+// [date, exam, review-only subject(s), topics, note, quizzes]
+const names=a=>a.map(k=>S[k]).join(' و');
+const D=[
+['2026-12-25',,,{ar:['قراءة: كنز لا يقدر بثمن','نحو: الاسم النكرة وأنواع المعارف'],ass:['وطننا العربي: الموقع والأهمية','تضاريس وطننا العربي'],rel:['الإيمان باليوم الآخر (ص 7-10) + الحديث','الإيمان بالبعث والنشور (ص 40-43) + الحديث','حفظ سورة المعارج: الآيات 1-10'],de:['Modalverben: können, wollen, müssen, möchten'],ma:['Module 4, Lesson 1: Add and Subtract Multi-Digit Decimals','Module 4, Lesson 2: Multiply Multi-Digit Decimals']}],
+['2026-12-26',,,{sci:['Unit 4, Lesson 1: Chemical Reaction'],de:['brauchen + Akkusativ'],ar:['قراءة: اصنع قرارك','نصوص: إلى الشباب','نحو: الأسماء الخمسة','قراءة: قوة الكلمات','نحو: أنواع الخبر','نصوص: سعادة الأوطان','إملاء: الهمزة المتوسطة على ألف ونبرة وواو','استماع: من الخيال إلى الواقع'],ass:['وطننا العربي: المناخ والنبات الطبيعي','التحديات البيئية في وطننا العربي'],rel:['الإيمان بالحساب والجزاء (ص 70-73) + الحديث','الحج (ص 20-22) + الحديث','حفظ سورة المعارج: الآيات 11-20']}],
+['2026-12-27',,,{sci:['Unit 4, Lesson 2: Chemical Equation (لحد ص 31)'],de:['Vocabulary: كلمات الأنشطة، كل كلمة بالـ article بتاعها','Reading: PB3 und das Gemüse (ص 8-10)'],rel:['أركان الحج (ص 53-56) + الحديث','حفظ سورة الحاقة: الآيات 1-10'],ar:['استماع: سمر تطور نفسها']}],
+['2026-12-28',,,{ar:['قراءة: سر القوة والنجاح','نصوص: بناة المجد'],ass:['شبه الجزيرة العربية قبل وبعد ظهور الإسلام'],rel:['آداب الحج (ص 80-82)','غزوة حنين (ص 23-27)','الصحابي الجليل أبو هريرة (ص 28-32)','حفظ سورة الحاقة: الآيات 11-20']}],
+['2026-12-29',,['de','sci']],
+['2026-12-30',,,{ar:['نحو: كان وأخواتها','قراءة: من وراء الكاميرا'],ass:['الهجرة وعالمية الدعوة','إنجازات الخلفاء الراشدين'],rel:['حصار الطائف (ص 57-60) + الدعاء','الإمام أبو حنيفة النعمان (ص 61-63)','حفظ سورة القلم: الآيات 1-10']},,['de','sci']],
+['2026-12-31',,,{ar:['نحو: إن وأخواتها','قراءة: رحلة إلى المستقبل','استماع: من هم الناجحون؟'],ass:['الدولة الإسلامية: الأمويون والعباسيون'],rel:['غزوة تبوك (ص 83-85)','الرفق بالحيوان (ص 33-37)','حفظ سورة القلم: الآيات 11-20']}],
+['2027-01-01',,,{ar:['تعبير: كتابة نص معلوماتي','تعبير: كتابة تقرير'],ass:['النشاط الزراعي في وطننا العربي (من الـ Presentation)','المعادن ومصادر الطاقة (من الـ Presentation)','النشاط السياحي (من الـ Presentation)'],rel:['الاجتهاد في العلم (ص 64-67) + الحديث','أحكام الميم الساكنة (ص 50-52)','التقوى (ص 89-92) + الحديث','تسميع المعارج والحاقة والقلم'],wr:['Opinion Essay'],ma:['Module 4, Lesson 3: Divide Multi-Digit Whole Numbers','Module 4, Lesson 4: Divide Multi-Digit Decimals','Module 4, Lesson 5: Apply Operations with Multi-Digit Decimals','Module 5, Lesson 1: Understand the Concept and Language of Ratios']}],
+['2027-01-02',,'ar',{ar:['نحو: مراجعة ما سبق دراسته']},'جهز قلم جاف أزرق لبكرة.'],
+['2027-01-03','ar','ass'],
+['2027-01-04','ass','rel'],
+['2027-01-05','rel','wr',,'اشحن الـ iPad لبكرة.'],
+['2027-01-06','wr',,{sci:['Unit 4, Lesson 2: Chemical Equation (من بعد ص 31 للآخر)'],ess:['L7: Large Forces at Work (Justinian Plague)','L8: Charlemagne'],ma:['Module 5, Lesson 2: Represent Ratios and Rates with Tables and Graphs','Module 5, Lesson 3: Compare Ratios and Rates','Module 5, Lesson 4: Find and Apply Unit Rates']}],
+['2027-01-07',,,{ess:['L9: New Waves of Invaders','L10: The Vikings','L11: Explorers & Traders - Viking Vessel'],sci:['Unit 4, Lesson 3'],ma:['Module 5, Lesson 5: Solve Ratio and Rate Problems Using Proportional Reasoning','Module 6, Lesson 1: Use Ratio Reasoning with Circle Graphs','Module 6, Lesson 2: Use Rate Reasoning to Convert Within Measurement Systems'],en:['Grammar: Common and Proper Nouns (2.1.1 - 2.1.3)','Grammar: Singular and Plural Nouns (2.2.1 - 2.2.3)','Grammar: Subject and Object Pronouns, and Appositives (2.3.1 - 2.3.3)','Grammar: Possessive Pronouns and Adjectives (2.4.1 - 2.4.3)','Reading Skills: Text Structure','Reading Skills: Text and Graphic Features']},'إجازة من الامتحانات.'],
+['2027-01-08',,,{ma:['Module 6, Lesson 3: Use Rate Reasoning to Convert Between Measurement Systems','Module 7, Lesson 1: Understand, Express, and Compare Percent Ratios','Module 7, Lesson 2: Use Strategies to Find a Percent of a Quantity','Module 7, Lesson 3: Solve a Variety of Percent Problems'],en:['Grammar: Demonstrative and Indefinite Pronouns (2.5.1 - 2.5.3)','Grammar: Verbs and Verb Phrases (3.1.1 - 3.1.3)','Reading Skills: Elements of Drama','Reading Skills: Central Idea','Reading Skills: Figurative Language','Vocabulary Module 3: The Boy Who Invented TV + 3D Printing','Vocabulary Module 4: The Wanderer + Jason and the Golden Fleece','Spelling: Easily Confused Words','Spelling: Final /iz/, /iv/, /ij/','Reading Comprehension: قطعة Unseen']}],
+['2027-01-09',,'ess'],
+['2027-01-10','ess','sci'],
+['2027-01-11','sci','de',,'توبكس الـ German مأخوذة من رسايل الـ Quiz. اتأكد من المدرسة إنها هي الداخلة في الامتحان.'],
+['2027-01-12','de','en',,'اشحن الـ iPad لبكرة.'],
+['2027-01-13','en','ma',,'اشحن الـ iPad لبكرة.'],
+['2027-01-14','ma',,,'آخر امتحان. خلصنا!']
+].map(([d,exam,rev,t={},note,quiz])=>({d,date:new Date(d+'T00:00'),exam,rev:[].concat(rev||[]),t,note,quiz,test:exam?'امتحان '+S[exam]:quiz?'كويز '+names(quiz):''}));
+const now=new Date();now.setHours(0,0,0,0);
+/* Ticks and moved lessons live in this browser: { done: {id: 1}, moved: {id: new date} }.
+   An id is subject|text, so changing a lesson's text here loses its tick; moving it to another day does not. */
+const KEY='iee-g6-calendar-v1';let st={done:{},moved:{}},canSave=true;
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.done&&o.moved)st=o}catch{/* storage blocked or damaged: start empty */}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{canSave=false}};
+const ITEMS=D.flatMap((x,from)=>Object.entries(x.t).flatMap(([k,a])=>a.map(s=>({id:k+'|'+s,k,s,from}))));
+const at=it=>{const i=D.findIndex(x=>x.d===st.moved[it.id]);return i<0?it.from:i};
+/* Study hours, in minutes after midnight. School days: 4:30 to 7:30. Friday, Saturday and the 7 January holiday: three blocks. */
+const FULL=[[600,720],[840,1020],[1080,1200]],SCHOOL=[[990,1170]];
+const hours=x=>x.d==='2026-12-25'?FULL.slice(1):x.date.getDay()>4||x.d==='2027-01-07'?FULL:SCHOOL; // the plan began at midday on the 25th
+/* How long one lesson takes: first match on its id wins. These are estimates: change them here. */
+const MINS=[[/^ar.*(استماع)/,15],[/^ar.*(قراءة|إملاء)/,20],[/^ar/,25],[/^rel.*حفظ/,25],[/^rel.*تسميع/,20],[/^rel/,15],[/^ass/,20],[/^sci.*من بعد/,20],[/^sci/,30],
+[/^de.*brauchen/,20],[/^de.*Vocabulary/,30],[/^de/,25],[/^en.*Spelling/,15],[/^en.*Vocabulary/,25],[/^en.*Unseen/,30],[/^en/,20],[/^wr/,40],[/./,25]];
+const mins=it=>MINS.find(([re])=>re.test(it.id))[1],REST=5;
+/* Start and end of each lesson, in order; null = the day has no time left for it. Review days split their time equally. */
+function times(i,items){const w=hours(D[i]),rev=D[i].rev.length,each=(w.reduce((n,[a,b])=>n+b-a,0)-10)/items.length;
+const len=Math.min(40,each<10?Math.floor(each):Math.floor(each/5)*5);let b=0,t=w[0][0];
+return items.map((it,n)=>{const m=rev?len:mins(it);if(rev&&n&&n===Math.ceil(items.length/2))t+=10;
+while(b<w.length&&t+m>w[b][1])t=w[++b]?.[0];
+if(b>=w.length)return null;const a=t;t+=m+(rev?0:REST);return[a,a+m]})}
+// the subject with the nearest quiz or exam goes first, so a crowded day drops the least urgent lessons
+const due=(k,i)=>D.findIndex((x,n)=>n>i&&(x.exam===k||x.quiz?.includes(k)));
+const bySubject=(a,i)=>[...new Set(a.map(r=>r.it.k))].sort((p,q)=>due(p,i)-due(q,i)).flatMap(k=>a.filter(r=>r.it.k===k));
+/* The night before a quiz or exam is for revision only: new lessons are only ever placed on study days.
+   A lesson left undone on a past day goes to the first study day with enough time before its subject's next test.
+   If none has time, lessons of later subjects that are not done yet move further on to make room. */
+const on=(i,extra)=>bySubject([...ITEMS.filter(o=>o!==extra&&at(o)===i),...(extra?[extra]:[])].map(it=>({it})),i).map(r=>r.it);
+const fits=(i,it)=>times(i,on(i,it)).every(Boolean);
+const study=(a,b)=>D.map((_,i)=>i).slice(a,b).filter(i=>!D[i].rev.length);
+function makeRoom(it,days,end){
+for(const i of days){const before={...st.moved};
+for(const v of on(i).filter(o=>!st.done[o.id]&&due(o.k,i)>end).reverse()){
+const to=study(i+1,due(v.k,i)).find(j=>fits(j,v));if(to==null)continue;
+st.moved[v.id]=D[to].d;if(fits(i,it))return i}
+st.moved=before}}
+function roll(){
+const t0=D.findIndex(x=>x.date>=now);if(t0<0)return;
+ITEMS.filter(it=>!st.done[it.id]&&D[at(it)].date<now).map(it=>({it,end:due(it.k,t0-(D[t0].date>now?1:0))}))
+.filter(o=>o.end>0).sort((a,b)=>a.end-b.end).forEach(({it,end})=>{
+const days=study(t0,end);if(!days.length)return; // too late for a study day: the review list marks it instead
+const over=i=>on(i,it).reduce((n,o)=>n+mins(o)+REST,0)-hours(D[i]).reduce((n,[a,b])=>n+b-a,0);
+const to=days.find(i=>fits(i,it))??makeRoom(it,days,end)??days.reduce((a,b)=>over(b)<over(a)?b:a);
+st.moved[it.id]=D[to].d});
+save()}
+/* No study day is left after day i before this subject's test. */
+const lastDay=(it,i)=>{const e=due(it.k,i);return e>0&&!study(i+1,e).length};
+/* What one day shows. away = the day this lesson was moved to. */
+function rows(i){const x=D[i];
+return bySubject(x.rev.length?ITEMS.filter(it=>x.rev.includes(it.k)&&it.from<=i&&(!it.s.startsWith('تسميع')||at(it)===i)).map(it=>({it,key:'rev:'+x.d+'|'+it.id}))
+:ITEMS.filter(it=>at(it)===i||it.from===i&&x.date<now).map(it=>({it,key:it.id,away:at(it)===i?null:at(it)})),i)}
+function tick({it,key,away},on){
+if(key!==it.id){ // on a review day; 2 = this tick also marked the lesson itself as studied
+if(on){st.done[key]=st.done[it.id]?1:2;st.done[it.id]=1}else{if(st.done[key]===2)delete st.done[it.id];delete st.done[key]}}
+else if(on){st.done[key]=1;if(away!=null)delete st.moved[key]}
+else delete st.done[key];
+save();roll()}
+const tally=i=>{const a=rows(i);return[a.filter(r=>st.done[r.key]).length,a.length]};
+roll();
+/* ---- page ---- */
+const $=i=>document.getElementById(i),fmt=(d,o)=>d.toLocaleDateString('ar-EG-u-nu-latn',o);
+const gap=d=>Math.round((d-now)/864e5),long={weekday:'long',day:'numeric',month:'long'};
+let cur=D.findIndex(x=>gap(x.date)===0);if(cur<0)cur=now>D[0].date?D.length-1:0;
+const next=D.find(x=>x.test&&gap(x.date)>=0),n=next&&gap(next.date);
+const left=!next?'الامتحانات خلصت':n===0?`النهاردة ${next.test}`:n===1?`بكرة ${next.test}`:n===2?`باقي يومين على ${next.test}`:`باقي ${n} ${n<11?'أيام':'يوم'} على ${next.test}`;
+function grid(){$('grid').innerHTML=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(x=>`<span>${x}</span>`).join('')+`<p id="left">${left}</p>`+
+D.map((x,i)=>{const l=x.test||(x.rev.length?'مراجعة '+names(x.rev):'مذاكرة'),[a,b]=tally(i);
+return `<button data-i="${i}" aria-pressed="${i===cur}" class="${x.test?'exam':''} ${gap(x.date)?'':'today'}" aria-label="${fmt(x.date,long)}، ${l}${b?`، خلص ${a} من ${b}`:''}"><b>${x.date.getDate()}</b><small>${l}</small>${b?`<i style="--w:${a/b*100}%"></i>`:''}</button>`}).join('')}
+const clock=m=>(Math.floor(m/60)+11)%12+1+':'+String(m%60).padStart(2,'0');
+const row=(r,n,t)=>{const note=r.away!=null?'اتنقل ليوم '+fmt(D[r.away].date,long):r.key===r.it.id?(r.it.from!==cur?'منقول من يوم '+fmt(D[r.it.from].date,long):''):st.done[r.it.id]||D[r.it.from].rev.length||D[cur].date>now?'':'متذاكرش قبل كده. اقراه قراية سريعة بس';
+return `<li><label><input type="checkbox" id="c${n}" data-n="${n}" ${st.done[r.key]?'checked':''}><span><bdi>${r.it.s}</bdi>${r.away!=null?'':t?`<time>من ${clock(t[0])} لـ ${clock(t[1])}</time>`:'<small>مفيش وقت كفاية النهاردة، محتاج وقت زيادة</small>'}${note?`<small>${note}</small>`:''}</span></label></li>`};
+function show(i){cur=i;const x=D[i],all=rows(i),[a,b]=tally(i),slot=times(i,all.filter(r=>r.away==null).map(r=>r.it)),T=all.map(r=>r.away==null?slot.shift():null);
+const last=x.rev.length||x.date<now?[]:[...new Set(all.filter(r=>!st.done[r.key]&&lastDay(r.it,i)).map(r=>r.it.k))];
+$('title').textContent=fmt(x.date,long);
+$('count').textContent=!b?'':a===b?'خلصت كل حاجة في اليوم ده':`خلصت ${a} من ${b}`;$('count').hidden=!b;
+$('body').innerHTML=(canSave?'':'<p class="note">المتصفح ده مش بيحفظ العلامات. هتضيع لما الصفحة تتقفل.</p>')+
+(x.test?`<p class="big">النهاردة: ${x.test}</p>`:'')+
+(x.rev.length?`<p>${x.exam?'بعد الامتحان: ':''}مراجعة <b>${names(x.rev)}</b> بس، عشان ${D[i+1].quiz?'كويز':'امتحان'} بكرة.</p>`:all.length?`<p>${x.quiz?'بعد الكويزين ذاكر:':x.exam?'بعد الامتحان ذاكر:':'المطلوب:'}</p>`:'')+
+(all.length?`<p>وقت المذاكرة: ${hours(x).map(([a,b])=>`من ${clock(a)} لـ ${clock(b)} ${b<=720?'الصبح':'مساءً'}`).join('، و')}.${x.rev.length?'':' بين كل حاجة والتانية 5 دقايق راحة.'}</p>`:'')+
+(last.length?`<p class="note">آخر يوم لدروس جديدة في: ${last.map(k=>S[k]).join('، ')}. لازم تخلص النهاردة، اللي بعد كده مراجعة بس.</p>`:'')+
+(x.note?`<p class="note">${x.note}</p>`:'')+
+[...new Set(all.map(r=>r.it.k))].map(k=>`<div><h3>${S[k]}</h3><ul>${all.map((r,n)=>r.it.k===k?row(r,n,T[n]):'').join('')}</ul></div>`).join('')+
+`<nav><button id="prev" ${i?'':'disabled'}>اليوم اللي قبله</button><button id="next" ${i<D.length-1?'':'disabled'}>اليوم اللي بعده</button></nav>`;
+grid()}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);document.querySelector('#grid [data-i="'+cur+'"]').focus()}};
+$('day').onclick=e=>{const id=e.target.id;if(id==='prev'||id==='next'){show(cur+(id==='next'?1:-1));($(id).disabled?$(id==='next'?'prev':'next'):$(id)).focus()}};
+$('day').onchange=e=>{const n=e.target.dataset.n;if(n==null)return;tick(rows(cur)[n],e.target.checked);show(cur);$('c'+n)?.focus()};
+// left open overnight, or changed in another tab: load the new state
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&new Date().setHours(0,0,0,0)!==+now)location.reload()});
+addEventListener('storage',e=>{if(e.key===KEY)location.reload()});
+show(cur);
+}</script></body></html>
